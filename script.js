@@ -52,3 +52,39 @@ const sectionObserver = new IntersectionObserver(
 document.querySelectorAll('main section[id]').forEach((s) => sectionObserver.observe(s));
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Copy contact details to clipboard
+const copyText = async (text) => {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  ta.remove();
+};
+
+document.querySelectorAll('.copy-btn').forEach((btn) => {
+  const label = btn.querySelector('span');
+  let timer;
+  btn.addEventListener('click', async () => {
+    try {
+      await copyText(btn.dataset.copy);
+      label.textContent = 'Copied!';
+      btn.classList.add('copied');
+    } catch {
+      label.textContent = 'Press Ctrl+C';
+    }
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      label.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+});

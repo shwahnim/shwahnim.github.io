@@ -137,6 +137,10 @@ p { margin: 0 0 1em; }
   color: var(--sky-700); background: var(--sky-100); padding: .35rem .85rem; border-radius: 999px; margin-bottom: 1.25rem;
 }
 .eyebrow-light { background: rgba(255, 255, 255, .18); color: var(--white); }
+.eyebrows { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
+.eyebrows .eyebrow { margin-bottom: 0; }
+.eyebrow-alt { background: var(--royal); color: var(--white); }
+.lead-sub { margin-top: -.25rem; font-size: 1.05rem; }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -.02em; }
 .accent {
   background: linear-gradient(120deg, var(--sky-500), var(--royal));
@@ -229,7 +233,7 @@ p { margin: 0 0 1em; }
 .timeline-item li::marker { color: var(--sky-500); }
 
 /* Projects */
-.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; }
+.project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
 .project-card {
   display: flex; flex-direction: column;
   padding: 1.75rem; border-radius: var(--radius); background: var(--white);
@@ -271,14 +275,25 @@ p { margin: 0 0 1em; }
 }
 .edu-card h3 { margin-top: 1rem; font-size: 1.25rem; }
 
-/* PAL banner */
-.pal-banner {
-  background: linear-gradient(120deg, var(--sky-500), var(--royal) 75%);
-  color: var(--white); padding: 4rem 0;
+/* Services */
+.services { padding: 0 0 4.5rem; background: linear-gradient(180deg, var(--white), var(--white)); }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.service-banner {
+  display: flex; flex-direction: column; align-items: flex-start;
+  color: var(--white); border-radius: calc(var(--radius) + 6px); padding: 2.25rem;
+  box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
 }
-.pal-banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-.pal-banner h2 { color: var(--white); font-size: clamp(1.6rem, 3vw, 2.2rem); }
-.pal-banner p { color: rgba(255, 255, 255, .9); max-width: 55ch; margin: 0; }
+.service-banner::after {
+  content: ""; position: absolute; right: -60px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255, 255, 255, .1); pointer-events: none;
+}
+.service-software { background: linear-gradient(135deg, var(--royal), var(--navy)); }
+.service-marketing { background: linear-gradient(135deg, var(--sky-500), var(--royal)); }
+.service-banner h2 { color: var(--white); font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.service-banner p { color: rgba(255, 255, 255, .9); max-width: 50ch; }
+.service-actions { margin-top: auto; padding-top: .5rem; display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; position: relative; z-index: 1; }
+.link-light { color: var(--white); font-weight: 600; text-decoration: none; }
+.link-light:hover { text-decoration: underline; }
 
 /* Contact */
 .contact { text-align: center; }
@@ -344,6 +359,8 @@ p { margin: 0 0 1em; }
   .nav-menu a:not(.btn)::after { display: none; }
   .nav-menu .btn { margin-top: 1rem; justify-content: center; }
   .section { padding: 4rem 0; }
+  .eyebrow { font-size: .75rem; }
+  .service-banner { padding: 1.75rem; }
   .hero { padding-top: 2.5rem; }
   .timeline { padding-left: 1.25rem; }
   .timeline-item { padding: 1.25rem; }
